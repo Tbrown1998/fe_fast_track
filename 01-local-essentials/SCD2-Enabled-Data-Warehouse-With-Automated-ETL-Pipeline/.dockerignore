@@ -1,0 +1,19 @@
+# secrets are passed at runtime, never baked into the image
+.env
+.env*
+*.env
+
+# local-only files
+.venv/
+venv/
+**/__pycache__/
+**/*.pyc
+**/*.log
+.git/
+.gitignore
+.vscode/
+.idea/
+README.md
+DOCKER.md
+Dockerfile
+.dockerignore

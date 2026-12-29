@@ -24,6 +24,7 @@ venv/
 # ==============================
 *.log
 etl_staging.log
+logs/
 
 # ==============================
 # PROJECT-SPECIFIC IGNORE FOLDERS
@@ -55,4 +56,8 @@ Thumbs.db
 
 # PyCharm settings (optional)
 .idea/
+
+
+# docker template guide
+Docker.md
 
