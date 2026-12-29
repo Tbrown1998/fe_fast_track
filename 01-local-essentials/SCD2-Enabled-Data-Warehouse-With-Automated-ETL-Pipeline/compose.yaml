@@ -1,0 +1,47 @@
+name: data-fetcher
+
+services:
+
+  # 1. THE DATABASE
+  db:                                         # this name is the host (PG_HOST=db)
+    image: postgres:15.20-trixie
+    environment:                              # values come from .env
+      POSTGRES_USER: ${PG_USER:?missing in .env}
+      POSTGRES_PASSWORD: ${PG_PASSWORD:?missing in .env}
+      POSTGRES_DB: ${PG_DB:?missing in .env}
+    ports:
+      - "127.0.0.1:5434:5432"                 # laptop port : container port
+    volumes:
+      - pg_data:/var/lib/postgresql/data      # keeps the tables
+    networks:                                 # the database is in BOTH networks
+      - network-alpha
+      - network-beta
+    healthcheck:                              # is Postgres ready yet?
+      test: ["CMD-SHELL", "pg_isready -h localhost -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # 2. YOUR ETL SCRIPT
+  etl:
+    build: .                                  # build from the Dockerfile here
+    image: scd2-etl:1.0                       # and give the image this name
+    env_file: .env.docker                     # settings for the script
+    volumes:
+      - ./logs:/app/logs                      # logs appear in your logs folder
+    networks:                                 # the script is only in beta
+      - network-beta
+    depends_on:
+      db:
+        condition: service_healthy            # wait until the database is ready
+
+# 3. STORAGE THAT DOCKER LOOKS AFTER
+volumes:
+  pg_data:
+
+# 4. NETWORKS THAT ALREADY EXIST
+networks:
+  network-alpha:
+    external: true                            # don't create it, use the existing one
+  network-beta:
+    external: true
