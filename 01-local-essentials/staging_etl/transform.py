@@ -1,6 +1,8 @@
 # transform.py
 import logging
+
 import pandas as pd
+
 
 def normalize_data(products, users, carts, categories):
     """Normalize JSON data into flat DataFrames."""
@@ -14,6 +16,7 @@ def normalize_data(products, users, carts, categories):
 
     logging.info("=== Data normalization complete. ===")
     return df_products, df_users, df_carts, df_categories
+
 
 def flatten_carts_df(df_carts):
     """

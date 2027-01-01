@@ -16,6 +16,7 @@ def create_products_sql():
     );
     """
 
+
 def create_users_sql():
     # fixed duplicate column (name_first repeated) -> name_first, name_last
     return """
@@ -37,6 +38,7 @@ def create_users_sql():
     );
     """
 
+
 def create_carts_sql():
     return """
     CREATE TABLE IF NOT EXISTS staging.stg_carts (
@@ -48,6 +50,7 @@ def create_carts_sql():
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );
     """
+
 
 def create_categories_sql():
     return """

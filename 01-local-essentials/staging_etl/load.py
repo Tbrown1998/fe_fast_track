@@ -1,10 +1,12 @@
 # load.py
 import logging
+
 from psycopg2 import extras
+
 
 def load_products_to_staging(cur, conn, df_products):
     query = """
-    INSERT INTO staging.stg_products 
+    INSERT INTO staging.stg_products
     (id, title, price, description, category, image, rating_rate, rating_count)
     VALUES %s;
     """
@@ -19,10 +21,11 @@ def load_products_to_staging(cur, conn, df_products):
         logging.error("=== Error inserting products data: %s ===", e)
         raise
 
+
 def load_users_to_staging(cur, conn, df_users):
     query = """
-    INSERT INTO staging.stg_users 
-    (id, email, username, password, name_first, name_last, address_city, address_street, 
+    INSERT INTO staging.stg_users
+    (id, email, username, password, name_first, name_last, address_city, address_street,
      address_number, address_zipcode, address_geolocation_lat, address_geolocation_long, phone)
     VALUES %s;
     """
@@ -42,6 +45,7 @@ def load_users_to_staging(cur, conn, df_users):
         logging.error("=== Error inserting users data: %s ===", e)
         raise
 
+
 def load_carts_to_staging(cur, conn, flattened_rows):
     query = """
     INSERT INTO staging.stg_carts (cart_id, user_id, date, product_id, quantity)
@@ -53,6 +57,7 @@ def load_carts_to_staging(cur, conn, flattened_rows):
     except Exception as e:
         logging.error("=== Error inserting carts data: %s ===", e)
         raise
+
 
 def load_categories_to_staging(cur, conn, df_categories):
     query = """

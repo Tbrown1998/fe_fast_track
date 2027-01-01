@@ -1,26 +1,28 @@
 # main.py
-from config.logging_config import configure_logging
-from staging_db.db import truncate_table
-from staging_db.db import connect_postgres, ensure_database, ensure_staging_schema, execute_create_table, execute_ddl
-from staging_sql_ddl.sql_defs import (
-    create_products_sql,
-    create_users_sql,
-    create_carts_sql,
-    create_categories_sql
-)
-from dw_sql_scripts.dw_sql_defs import create_dw_schema_sql, DW_TABLES, DW_PROCEDURES, PROCEDURE_RUN_ORDER
-
-from staging_etl.extract import fetch_api_data
-from staging_etl.transform import normalize_data, flatten_carts_df
-from staging_etl.load import (
-    load_products_to_staging,
-    load_users_to_staging,
-    load_carts_to_staging,
-    load_categories_to_staging
-)
 import logging
 import sys
+
+from config.logging_config import configure_logging
+from dw_sql_scripts.dw_sql_defs import DW_PROCEDURES, DW_TABLES, PROCEDURE_RUN_ORDER, create_dw_schema_sql
+from staging_db.db import (
+    connect_postgres,
+    ensure_database,
+    ensure_staging_schema,
+    execute_create_table,
+    execute_ddl,
+    truncate_table,
+)
 from staging_db.run_procedures import run_procedure_sequence
+from staging_etl.extract import fetch_api_data
+from staging_etl.load import (
+    load_carts_to_staging,
+    load_categories_to_staging,
+    load_products_to_staging,
+    load_users_to_staging,
+)
+from staging_etl.transform import flatten_carts_df, normalize_data
+from staging_sql_ddl.sql_defs import create_carts_sql, create_categories_sql, create_products_sql, create_users_sql
+
 
 def main():
     configure_logging()

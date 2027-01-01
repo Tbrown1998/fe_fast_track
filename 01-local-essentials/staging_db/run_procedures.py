@@ -2,6 +2,7 @@
 
 import logging
 
+
 def run_stored_procedure(conn, proc_name):
     """
     Execute a stored procedure in PostgreSQL.

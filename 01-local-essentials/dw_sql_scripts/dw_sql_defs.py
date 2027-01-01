@@ -3,6 +3,7 @@
 def create_dw_schema_sql():
     return "CREATE SCHEMA IF NOT EXISTS dw;"
 
+
 def create_dim_date_sql():
     return """
     CREATE TABLE IF NOT EXISTS dw.dim_date (
@@ -15,6 +16,7 @@ def create_dim_date_sql():
     );
     """
 
+
 def create_dim_category_sql():
     return """
     CREATE TABLE IF NOT EXISTS dw.dim_category (
@@ -23,6 +25,7 @@ def create_dim_category_sql():
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );
     """
+
 
 def create_dim_customer_sql():
     return """
@@ -44,6 +47,7 @@ def create_dim_customer_sql():
     );
     """
 
+
 def create_dim_product_sql():
     return """
     CREATE TABLE IF NOT EXISTS dw.dim_product (
@@ -62,6 +66,7 @@ def create_dim_product_sql():
     );
     """
 
+
 def create_fact_cart_sql():
     return """
     CREATE TABLE IF NOT EXISTS dw.fact_cart (
@@ -73,6 +78,7 @@ def create_fact_cart_sql():
         total_value NUMERIC
     );
     """
+
 
 def create_fact_cart_item_sql():
     return """
@@ -86,6 +92,7 @@ def create_fact_cart_item_sql():
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );
     """
+
 
 def proc_load_dim_date_sql():
     # SCD Type 0: insert missing dates only, never update
@@ -110,6 +117,7 @@ def proc_load_dim_date_sql():
     $$;
     """
 
+
 def proc_upsert_dim_category_sql():
     # SCD Type 1: insert new categories from staging products
     return """
@@ -125,6 +133,7 @@ def proc_upsert_dim_category_sql():
     END;
     $$;
     """
+
 
 def proc_upsert_dim_product_sql():
     # SCD Type 1: overwrite products whose hash changed
@@ -163,6 +172,7 @@ def proc_upsert_dim_product_sql():
     END;
     $$;
     """
+
 
 def proc_scd2_customer_sql():
     # SCD Type 2: expire changed customers and insert a new current version
@@ -211,6 +221,7 @@ def proc_scd2_customer_sql():
     $$;
     """
 
+
 def proc_load_fact_cart_sql():
     # one row per cart, skips carts already loaded
     return """
@@ -233,6 +244,7 @@ def proc_load_fact_cart_sql():
     END;
     $$;
     """
+
 
 def proc_load_fact_cart_item_sql():
     # one row per product in a cart, skips lines already loaded
@@ -258,6 +270,7 @@ def proc_load_fact_cart_item_sql():
     END;
     $$;
     """
+
 
 # tables in dependency order
 DW_TABLES = [

@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: 01-local-essentials
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: Install the tools
+        run: pip install flake8==7.4.1 isort==9.0.2
+
+      - name: Check style and syntax with flake8
+        run: flake8 . --max-line-length 120
+
+      - name: Check import order with isort
+        run: isort . --check-only --diff --profile black --line-length 120 --project config

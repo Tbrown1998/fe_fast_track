@@ -1,8 +1,10 @@
 # db.py
 import logging
+
 import psycopg2
 from psycopg2 import sql
-from config.config import PG_HOST, PG_PORT, PG_DB, PG_USER, PG_PASSWORD
+
+from config.config import PG_DB, PG_HOST, PG_PASSWORD, PG_PORT, PG_USER
 
 
 def connect_postgres(dbname=None):
@@ -21,6 +23,7 @@ def connect_postgres(dbname=None):
     except psycopg2.Error as e:
         logging.error("=== Error connecting to PostgreSQL: %s ===", e)
         return None
+
 
 def ensure_database(dbname=None):
     """Create the target database if it does not exist. Returns True on success."""
@@ -44,6 +47,7 @@ def ensure_database(dbname=None):
         cur.close()
         conn.close()
 
+
 def ensure_staging_schema(conn):
     cur = conn.cursor()
     try:
@@ -54,6 +58,7 @@ def ensure_staging_schema(conn):
         raise
     finally:
         cur.close()
+
 
 def execute_create_table(conn, create_sql, table_name):
     """Create table from CREATE SQL. Does NOT truncate. Logs and re-raises errors."""
@@ -67,6 +72,7 @@ def execute_create_table(conn, create_sql, table_name):
     finally:
         cur.close()
 
+
 def execute_ddl(conn, ddl_sql, label):
     """Run a DDL statement (schema, table, procedure). Logs and re-raises errors."""
     cur = conn.cursor()
@@ -78,6 +84,7 @@ def execute_ddl(conn, ddl_sql, label):
         raise
     finally:
         cur.close()
+
 
 def truncate_table(conn, table_name):
     cur = conn.cursor()
