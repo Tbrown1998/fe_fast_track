@@ -23,11 +23,20 @@ jobs:
         with:
           python-version: "3.14"
 
-      - name: Install the tools
+      - name: Install flake8 and isort
         run: pip install flake8==7.4.1 isort==9.0.2
 
-      - name: Check style and syntax with flake8
+      - name: Check style and syntax
         run: flake8 . --max-line-length 120
 
-      - name: Check import order with isort
+      - name: Check import order
         run: isort . --check-only --diff --profile black --line-length 120 --project config
+
+  # Only runs if lint passed, and only on main
+  deploy:
+    needs: lint
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/cd.yml

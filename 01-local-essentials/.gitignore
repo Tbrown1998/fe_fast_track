@@ -29,7 +29,7 @@ logs/
 # ==============================
 # PROJECT-SPECIFIC IGNORE FOLDERS
 # ==============================
-config/
+#config/
 other/
 
 # If you have any local data dumps
