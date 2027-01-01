@@ -11,4 +11,3 @@ PG_DB = os.getenv("PG_DB", "staging_ecommerce")
 PG_USER = os.getenv("PG_USER", "postgres")
 PG_PASSWORD = os.getenv("PG_PASSWORD")
 LOG_FILE = os.getenv("LOG_FILE", "etl_staging.log")
-
