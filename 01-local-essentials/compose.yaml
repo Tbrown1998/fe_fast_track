@@ -1,47 +1,46 @@
 name: data-fetcher
 
 services:
-
-  # 1. THE DATABASE
-  db:                                         # this name is the host (PG_HOST=db)
+  # The ETL connects to this using PG_HOST=db
+  db:
     image: postgres:15.20-trixie
-    environment:                              # values come from .env
+    environment:
       POSTGRES_USER: ${PG_USER:?missing in .env}
       POSTGRES_PASSWORD: ${PG_PASSWORD:?missing in .env}
       POSTGRES_DB: ${PG_DB:?missing in .env}
     ports:
-      - "127.0.0.1:5434:5432"                 # laptop port : container port
+      # 5434 on the laptop, 5432 inside the container
+      - "127.0.0.1:5434:5432"
     volumes:
-      - pg_data:/var/lib/postgresql/data      # keeps the tables
-    networks:                                 # the database is in BOTH networks
+      - pg_data:/var/lib/postgresql/data
+    networks:
       - network-alpha
       - network-beta
-    healthcheck:                              # is Postgres ready yet?
+    healthcheck:
       test: ["CMD-SHELL", "pg_isready -h localhost -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 3s
       retries: 10
 
-  # 2. YOUR ETL SCRIPT
   etl:
-    build: .                                  # build from the Dockerfile here
-    image: scd2-etl:1.0                       # and give the image this name
-    env_file: .env.docker                     # settings for the script
+    build: .
+    image: scd2-etl:1.0
+    env_file: .env.docker
     volumes:
-      - ./logs:/app/logs                      # logs appear in your logs folder
-    networks:                                 # the script is only in beta
+      - ./logs:/app/logs
+    networks:
       - network-beta
+    # Wait until Postgres is ready, not just started
     depends_on:
       db:
-        condition: service_healthy            # wait until the database is ready
+        condition: service_healthy
 
-# 3. STORAGE THAT DOCKER LOOKS AFTER
 volumes:
   pg_data:
 
-# 4. NETWORKS THAT ALREADY EXIST
+# Created beforehand with docker network create
 networks:
   network-alpha:
-    external: true                            # don't create it, use the existing one
+    external: true
   network-beta:
     external: true
