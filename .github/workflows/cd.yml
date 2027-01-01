@@ -1,0 +1,28 @@
+name: CD
+
+# Only runs when another workflow calls it
+on:
+  workflow_call:
+
+jobs:
+  push-image:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: 01-local-essentials
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Sign in to the registry
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+
+      - name: Build and push the image
+        run: |
+          # ,, makes the username lowercase, because image names can't have capitals
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/scd2-etl:$GITHUB_SHA"
+          docker build -t "$IMAGE" .
+          docker push "$IMAGE"
