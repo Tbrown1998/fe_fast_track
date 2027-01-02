@@ -32,7 +32,6 @@ jobs:
       - name: Check import order
         run: isort . --check-only --diff --profile black --line-length 120 --project config
 
-  # Only runs if lint passed, and only on main
   deploy:
     needs: lint
     if: github.ref == 'refs/heads/main'
