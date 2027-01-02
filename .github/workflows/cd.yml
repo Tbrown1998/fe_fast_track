@@ -1,6 +1,5 @@
 name: CD
 
-# Only runs when another workflow calls it
 on:
   workflow_call:
 
